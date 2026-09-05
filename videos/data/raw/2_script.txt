@@ -1,0 +1,61 @@
+Point a fan at a thermometer in a sealed room
+and the reading will not fall
+Given time
+it rises
+To see why
+we have to look inside
+Behind the blades sits an electric motor
+Current through the stator windings creates a rotating magnetic field
+and that field drags the rotor around with it
+But no motor is perfect
+Resistance in the copper turns part of that power straight into heat
+at a rate of I squared R
+In a cheap shaded-pole fan motor
+less than half the electrical power ever reaches the shaft
+The power that does reach the shaft spins the blades
+which are pitched to throw air forward
+That gives the air kinetic energy
+one half m v squared
+But moving air is not stored energy
+It shears against itself
+against the walls
+against the furniture
+and viscous dissipation grinds every last joule of it back into heat
+So in a closed room the energy balance is brutally simple
+Every watt the fan draws from the wall ends up as heat in that room
+A fifty watt fan is a fifty watt heater
+So why does standing in front of one feel so good
+Because a fan does not cool rooms
+It cools people
+Your skin sits under a thin film of warm
+humid
+nearly still air
+called the boundary layer
+Heat crosses it by convection
+at a rate given by Newton's law of cooling
+Q equals h
+times A
+times the temperature difference
+Everything except h is fixed by your body and the room
+In still air
+h for skin is only about five watts per square meter per kelvin
+Blow air across it at three meters per second
+the boundary layer thins
+and h climbs past thirty
+Same skin
+same room temperature
+six times the heat flow
+Then comes the larger effect
+Evaporation
+Sweat leaving your skin carries away latent heat
+Q equals m dot
+times h f g
+And for water
+h f g is about 2.4 megajoules per kilogram
+Evaporating just a tenth of a litre an hour removes roughly sixty seven watts
+about four fifths of your body's resting heat loss through the skin
+Moving air sweeps away the saturated layer and keeps that evaporation running
+So the fan really is heating the room
+by exactly the power it consumes
+It simply pulls heat off your body faster than it adds heat to the air around you
+Which is why a fan left running in an empty room is just a small heater with excellent marketing

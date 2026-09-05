@@ -1,0 +1,47 @@
+1
+00:00:00,100 --> 00:00:04,400
+Your fan is heating the room. Not cooling it.
+
+2
+00:00:04,650 --> 00:00:11,200
+Behind the blades sits an electric motor.
+
+3
+00:00:11,280 --> 00:00:17,500
+Copper resists, so part of that current becomes heat immediately.
+
+4
+00:00:17,580 --> 00:00:25,100
+Whatever reaches the shaft goes into moving air as kinetic energy.
+
+5
+00:00:25,170 --> 00:00:34,800
+But air cannot store it. Viscous dissipation turns all of it straight back into heat.
+
+6
+00:00:34,870 --> 00:00:41,750
+Every watt going in becomes a watt of heat. A 50 W fan is a 50 W heater.
+
+7
+00:00:41,830 --> 00:00:46,350
+Then why does it feel good? A fan cools people, not rooms.
+
+8
+00:00:46,450 --> 00:00:52,100
+Your skin sits under a thin film of still, humid air: the boundary layer.
+
+9
+00:00:52,190 --> 00:01:00,200
+Heat crosses it by convection, and only h can change.
+
+10
+00:01:00,300 --> 00:01:10,250
+Still air: h is about 5. Blow at 3 m/s, the layer thins and h passes 30. Six times the heat flow.
+
+11
+00:01:10,350 --> 00:01:19,500
+Evaporation matters even more: 2.4 megajoules per kilogram of water.
+
+12
+00:01:19,600 --> 00:01:27,400
+A tenth of a litre an hour carries away 67 W. The fan heats the room. It just cools you faster.

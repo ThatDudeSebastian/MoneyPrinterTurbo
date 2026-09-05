@@ -1,0 +1,244 @@
+1
+00:00:00,000 --> 00:00:03,120
+Point a fan at a thermometer in a sealed room
+
+2
+00:00:03,500 --> 00:00:05,468
+and the reading will not fall
+
+3
+00:00:05,848 --> 00:00:06,880
+Given time
+
+4
+00:00:07,260 --> 00:00:08,508
+it rises
+
+5
+00:00:08,888 --> 00:00:10,088
+To see why
+
+6
+00:00:10,468 --> 00:00:11,884
+we have to look inside
+
+7
+00:00:12,264 --> 00:00:15,168
+Behind the blades sits an electric motor
+
+8
+00:00:15,548 --> 00:00:20,396
+Current through the stator windings creates a rotating magnetic field
+
+9
+00:00:20,776 --> 00:00:23,824
+and that field drags the rotor around with it
+
+10
+00:00:24,204 --> 00:00:26,196
+But no motor is perfect
+
+11
+00:00:26,576 --> 00:00:31,472
+Resistance in the copper turns part of that power straight into heat
+
+12
+00:00:31,852 --> 00:00:33,580
+at a rate of I squared R
+
+13
+00:00:33,960 --> 00:00:36,264
+In a cheap shaded-pole fan motor
+
+14
+00:00:36,644 --> 00:00:40,652
+less than half the electrical power ever reaches the shaft
+
+15
+00:00:41,032 --> 00:00:44,752
+The power that does reach the shaft spins the blades
+
+16
+00:00:45,132 --> 00:00:47,508
+which are pitched to throw air forward
+
+17
+00:00:47,888 --> 00:00:50,576
+That gives the air kinetic energy
+
+18
+00:00:50,956 --> 00:00:53,380
+one half m v squared
+
+19
+00:00:53,760 --> 00:00:56,448
+But moving air is not stored energy
+
+20
+00:00:56,828 --> 00:00:58,628
+It shears against itself
+
+21
+00:00:59,008 --> 00:01:00,472
+against the walls
+
+22
+00:01:00,852 --> 00:01:02,364
+against the furniture
+
+23
+00:01:02,744 --> 00:01:07,976
+and viscous dissipation grinds every last joule of it back into heat
+
+24
+00:01:08,356 --> 00:01:13,012
+So in a closed room the energy balance is brutally simple
+
+25
+00:01:13,392 --> 00:01:18,000
+Every watt the fan draws from the wall ends up as heat in that room
+
+26
+00:01:18,380 --> 00:01:21,284
+A fifty watt fan is a fifty watt heater
+
+27
+00:01:21,664 --> 00:01:24,880
+So why does standing in front of one feel so good
+
+28
+00:01:25,260 --> 00:01:27,852
+Because a fan does not cool rooms
+
+29
+00:01:28,232 --> 00:01:29,504
+It cools people
+
+30
+00:01:29,884 --> 00:01:33,076
+Your skin sits under a thin film of warm
+
+31
+00:01:33,456 --> 00:01:34,320
+humid
+
+32
+00:01:34,700 --> 00:01:36,092
+nearly still air
+
+33
+00:01:36,472 --> 00:01:38,176
+called the boundary layer
+
+34
+00:01:38,556 --> 00:01:40,740
+Heat crosses it by convection
+
+35
+00:01:41,120 --> 00:01:44,048
+at a rate given by Newton's law of cooling
+
+36
+00:01:44,428 --> 00:01:45,748
+Q equals h
+
+37
+00:01:46,128 --> 00:01:47,184
+times A
+
+38
+00:01:47,564 --> 00:01:49,580
+times the temperature difference
+
+39
+00:01:49,960 --> 00:01:54,184
+Everything except h is fixed by your body and the room
+
+40
+00:01:54,564 --> 00:01:55,740
+In still air
+
+41
+00:01:56,120 --> 00:02:00,464
+h for skin is only about five watts per square meter per kelvin
+
+42
+00:02:00,844 --> 00:02:04,348
+Blow air across it at three meters per second
+
+43
+00:02:04,728 --> 00:02:06,936
+the boundary layer thins
+
+44
+00:02:07,316 --> 00:02:09,404
+and h climbs past thirty
+
+45
+00:02:09,784 --> 00:02:10,984
+Same skin
+
+46
+00:02:11,364 --> 00:02:13,044
+same room temperature
+
+47
+00:02:13,424 --> 00:02:15,080
+six times the heat flow
+
+48
+00:02:15,460 --> 00:02:17,692
+Then comes the larger effect
+
+49
+00:02:18,072 --> 00:02:19,368
+Evaporation
+
+50
+00:02:19,748 --> 00:02:23,156
+Sweat leaving your skin carries away latent heat
+
+51
+00:02:23,536 --> 00:02:25,144
+Q equals m dot
+
+52
+00:02:25,524 --> 00:02:27,372
+times h f g
+
+53
+00:02:27,752 --> 00:02:28,880
+And for water
+
+54
+00:02:29,260 --> 00:02:33,412
+h f g is about 2.4 megajoules per kilogram
+
+55
+00:02:33,792 --> 00:02:39,792
+Evaporating just a tenth of a litre an hour removes roughly sixty seven watts
+
+56
+00:02:40,172 --> 00:02:44,444
+about four fifths of your body's resting heat loss through the skin
+
+57
+00:02:44,824 --> 00:02:50,128
+Moving air sweeps away the saturated layer and keeps that evaporation running
+
+58
+00:02:50,508 --> 00:02:53,244
+So the fan really is heating the room
+
+59
+00:02:53,624 --> 00:02:56,240
+by exactly the power it consumes
+
+60
+00:02:56,620 --> 00:03:01,900
+It simply pulls heat off your body faster than it adds heat to the air around you
+
+61
+00:03:02,280 --> 00:03:07,872
+Which is why a fan left running in an empty room is just a small heater with excellent marketing
+

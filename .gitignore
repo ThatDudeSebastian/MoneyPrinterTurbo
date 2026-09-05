@@ -42,3 +42,16 @@ htmlcov/
 .codegraph
 /docs/superpowers
 .understand-anything
+
+# local secrets
+/gemini_api_key
+/scratchpad/
+
+# generated videos - keep the sources, not the renders
+/videos/**/*.mp4
+/videos/data/raw/*.mp3
+/videos/fanvideo/media/
+/videos/fanvideo/__pycache__/
+
+# manim lives in its own venv - not in the project lockfile (see videos/docs/PLAYBOOK.md)
+/.mvenv/
