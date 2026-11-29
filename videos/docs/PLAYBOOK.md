@@ -460,6 +460,10 @@ winning id in `get_cards.py`. `alt` lies by omission: `"man sweating face heat"`
 returned a genuinely sweating man with no fan anywhere in the frame, and it
 shipped. Queries drift; ids do not.
 
+**Interpreters:** the Makefile picks `.venv`/`.mvenv` with `bin/` or `Scripts/`
+per platform. It used to hardcode `Scripts/python.exe`, so nothing ran outside
+Windows. Override with `make check MPY=...` rather than editing the file.
+
 **Disk:** `C:` runs near full. A mux already died once with `ENOSPC` mid-write.
 Check free space before a long render.
 
@@ -470,6 +474,8 @@ Never print them.
 
 ## 9. Pre-ship checklist
 
+- [ ] `make inputs` passes, and the narration + master are committed to LFS
+- [ ] `python -m pytest tests -q` passes (cue sheets, anchors, cards)
 - [ ] `review.py` clean, or every finding triaged in writing
 - [ ] Cue anchors extracted and non-decreasing (`python fan_short.py` asserts it)
 - [ ] Geometry self-check passes

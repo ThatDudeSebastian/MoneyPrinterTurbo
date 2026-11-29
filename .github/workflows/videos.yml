@@ -1,0 +1,51 @@
+# CI for videos/ only - kept out of ci.yml so that file still merges cleanly
+# from upstream MoneyPrinterTurbo. Nothing here needs an API key or the network
+# beyond package installs: no TTS, no Gemini, no Pexels, no full render.
+name: videos
+
+on:
+  pull_request:
+    paths: ["videos/**", ".github/workflows/videos.yml"]
+  push:
+    branches: [main]
+    paths: ["videos/**", ".github/workflows/videos.yml"]
+
+jobs:
+  cue-sheets:
+    name: Cue sheets and anchors (no Manim)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pytest
+      - run: python -m pytest videos/tests -q
+
+  manim-selfchecks:
+    name: Scene geometry and thumbnail collisions (Manim)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      # pango/cairo to build manimpango; a minimal TeX for the MathTex in the
+      # thumbnails. Same set that `make check` was verified with on Linux.
+      - name: System packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends \
+            libpango1.0-dev libcairo2-dev pkg-config ffmpeg \
+            texlive-latex-base texlive-latex-extra texlive-fonts-recommended dvisvgm
+      - name: Manim (own environment, as in docs/PLAYBOOK.md)
+        run: |
+          python -m venv .mvenv
+          .mvenv/bin/pip install -q manim
+      - name: make check
+        working-directory: videos
+        run: make check
+      - name: Shell scripts parse
+        run: for f in videos/fanvideo/*.sh; do sh -n "$f"; done

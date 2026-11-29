@@ -3,7 +3,13 @@
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)          # videos/fanvideo
 PROJ=$(cd "$HERE/.." && pwd)                 # videos
-PY="$(cd "$PROJ/.." && pwd)/.mvenv/Scripts/python.exe"   # manim has its own venv
+# manim has its own venv; `make thumbs` passes MPY, otherwise find it here.
+# Windows venvs keep the interpreter in Scripts/, everything else in bin/.
+ROOT=$(cd "$PROJ/.." && pwd)
+if [ -n "$MPY" ]; then PY=$MPY
+elif [ -x "$ROOT/.mvenv/bin/python" ]; then PY="$ROOT/.mvenv/bin/python"
+else PY="$ROOT/.mvenv/Scripts/python.exe"
+fi
 OUT="$PROJ/reports/figures"
 mkdir -p "$OUT"
 cd "$HERE"                                   # manim writes media/ beside the scene

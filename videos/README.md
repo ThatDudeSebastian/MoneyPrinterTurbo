@@ -9,7 +9,7 @@ alone so upstream still merges.
 
 ```
 videos/
-├── Makefile                  check → review → render → mux → thumbs → upload
+├── Makefile                  inputs → check → review → render → mux → thumbs → upload
 ├── data/
 │   ├── external/cards/       Pexels stock photos (third party, refetchable)
 │   ├── raw/                  TTS audio + cue sheets - immutable, everything is timed to these
@@ -19,6 +19,7 @@ videos/
 ├── fanvideo/                 the code
 │   ├── config.py             every path, resolved from the module not the cwd
 │   ├── kit.py                CueScene - anchors animations to cue indices
+│   ├── cues.py               SRT parsing + anchor-order check, stdlib only
 │   ├── fan_short.py          the 9:16 scene + self-checks
 │   ├── fan_long.py           the 16:9 scene + self-checks
 │   ├── narrate.py            script.txt -> narration .mp3 + exact .srt
@@ -27,9 +28,12 @@ videos/
 │   ├── review.py             Gemini gate on the script
 │   ├── mux.sh                narration bed, loudness, → data/processed/
 │   └── build_thumbs.sh       → reports/figures/
-└── reports/
-    ├── figures/              thumbnails
-    └── upload/               the bundle you drag from, + UPLOAD.md
+├── reports/
+│   ├── figures/              thumbnails
+│   └── upload/               the bundle you drag from - built by `make upload`,
+│                             only UPLOAD.md is committed
+├── ideas/                    video ideas: backlog, trend research, briefs
+└── tests/                    checks that need no Manim (CI: .github/workflows/videos.yml)
 ```
 
 No `models/` or `notebooks/` — nothing fills them.
@@ -54,18 +58,48 @@ to no BGM for that reason; pass a YouTube Audio Library track if you ever want o
 ## Rebuilding
 
 ```sh
+make inputs       # are the non-rebuildable files here? (see below)
 make check        # geometry, cue monotonicity, thumbnail collisions
-make review       # Gemini gate — run this BEFORE animating
-make all          # check → render → mux → thumbs → upload
+make review       # Gemini gate - run this BEFORE animating
+make all          # inputs → check → render → mux → thumbs → upload
+python -m pytest tests -q    # the checks that need no Manim, also run in CI
 ```
+
+Needs GNU make. The interpreters default to `../.venv` and `../.mvenv`, with
+`bin/` or `Scripts/` picked per platform; override with `make check MPY=...` or
+`make review PY="uv run python"`.
 
 `make render` needs Manim, which has its **own** venv at the repo root
 (`uv venv .mvenv && uv pip install manim`) plus a LaTeX install for the formulas.
 Do not add it to the project venv — it drags in a large tree and would pollute
-the lockfile.
+the lockfile. On Linux, the packages CI uses are: `libpango1.0-dev libcairo2-dev
+pkg-config texlive-latex-base texlive-latex-extra texlive-fonts-recommended dvisvgm`.
 
 Everything in `fanvideo/` resolves its paths through `config.py`, so entry points
 work from any working directory.
+
+### The files git cannot rebuild — Git LFS
+
+| File | Why it cannot just be regenerated |
+|---|---|
+| `data/raw/*_narration.mp3` | Edge TTS is not deterministic. Re-synthesising moves the cue times, and ~50 anchors per scene with them. |
+| `data/interim/*_render-master*.mp4` | Needs Manim + LaTeX and minutes per render; `make mux` reads these. |
+
+They are tracked with **Git LFS** (`/.gitattributes`), not ignored. Until they
+are committed they exist on one machine only — the first long-form scene file
+was lost exactly that way. Once, on the machine that has them:
+
+```sh
+git lfs install                       # once per machine, BEFORE git add
+git add videos/data/raw/*.mp3 videos/data/interim/*.mp4
+git lfs ls-files                      # must list them - otherwise they went in as plain blobs
+git commit -m "videos: track narration and Manim masters in LFS"
+```
+
+LFS storage and bandwidth on GitHub are metered per account — check the current
+free quota under Settings → Billing before adding many masters. `data/processed/`
+and the copies in `reports/upload/` stay ignored: `make mux` and `make upload`
+rebuild them from the tracked inputs.
 
 ## Notes
 
@@ -75,5 +109,11 @@ work from any working directory.
 - `data/raw/3_captions-12.srt` — a 12-cue caption track, **not** currently used.
   Kept in case burned-in captions are ever wanted again; re-add a subtitles
   filter on `[0:v]` in `mux.sh` to switch it on.
-- `data/interim/3_render-master_no-captions.mp4` — the raw Manim render. Keep it:
-  re-rendering needs Manim and several minutes, and `mux.sh` defaults to it.
+- `data/interim/3_render-master_no-captions.mp4` — the raw Manim render. Keep it
+  (in LFS, see above): re-rendering needs Manim and several minutes, and `mux.sh`
+  defaults to it.
+- Commit messages for this folder start with `videos:` and say what changed
+  (`videos: add Short about X`, `videos: fix cue drift in beat 4`). Commit
+  b01b335 is the exception: it is titled "Refactor code structure…" but adds the
+  whole pipeline. It is already on `main`; rewriting published history is not
+  worth it, so this note is the correction.

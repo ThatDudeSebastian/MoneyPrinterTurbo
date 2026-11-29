@@ -47,9 +47,14 @@ htmlcov/
 /gemini_api_key
 /scratchpad/
 
-# generated videos - keep the sources, not the renders
-/videos/**/*.mp4
-/videos/data/raw/*.mp3
+# videos/: finished videos and the upload bundle are rebuilt by `make mux` and
+# `make upload`. The narration (data/raw/*.mp3) and the Manim masters
+# (data/interim/*.mp4) are NOT ignored - they cannot be rebuilt identically and
+# are tracked with Git LFS instead (see /.gitattributes, videos/README.md).
+/videos/data/processed/
+/videos/reports/upload/*
+!/videos/reports/upload/UPLOAD.md
+/videos/data/raw/_tts_parts/
 /videos/fanvideo/media/
 /videos/fanvideo/__pycache__/
 
