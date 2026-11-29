@@ -32,7 +32,7 @@ videos/
 │   ├── figures/              thumbnails
 │   └── upload/               the bundle you drag from - built by `make upload`,
 │                             only UPLOAD.md is committed
-├── ideas/                    video ideas: backlog, trend research, briefs
+├── ideas/                    video ideas (To-Do "YT Shorts" + others), trends, briefs
 └── tests/                    checks that need no Manim (CI: .github/workflows/videos.yml)
 ```
 

@@ -1,17 +1,57 @@
 # Video-Ideen: Backlog
 
-Gesammelt aus den Microsoft-To-Do-Listen des Kanalbetreibers (hauptsächlich „Ideen“, ergänzt um
-„Projekt“, „Things to learn“ und „Relevante Interessen für die Zukunft“). Dazu kommen
-die Trendrecherche in [TRENDS.md](TRENDS.md) und ausgearbeitete Briefs in [`briefs/`](briefs/).
+Gesammelt aus den Microsoft-To-Do-Listen des Kanalbetreibers. **Hauptquelle ist die
+Liste „YT Shorts“** (21 Einträge, alle unten zugeordnet). Ergänzt um die videotauglichen
+Einträge aus „Ideen“, „Projekt“, „Things to learn“ und „Relevante Interessen für die
+Zukunft“. Dazu kommen die Trendrecherche in [TRENDS.md](TRENDS.md) und ausgearbeitete
+Briefs in [`briefs/`](briefs/).
 
-> **Was fehlt:** Die To-Do-Schnittstelle liefert nur die ersten 100 Listen (alphabetisch
-> bis „Things to watch“). Eine eigene Liste für YouTube- oder Video-Ideen, die
-> alphabetisch danach kommt (z. B. „Videos“, „YouTube …“), war **nicht erreichbar**.
-> Falls es sie gibt, kann man sie hier ergänzen. Dafür die Liste umbenennen,
-> z. B. in „0 YouTube“, damit sie vorne steht.
->
-> Aus „Ideen“ habe ich nur übernommen, was sich als Video eignet. Reine App- und
+> Aus den Nebenlisten habe ich nur übernommen, was sich als Video eignet. Reine App- und
 > Tool-Ideen stehen hier nicht, das Repo ist ein öffentlicher Fork.
+
+## Liste „YT Shorts“: alle 21 Einträge
+
+Die Liste hat einen klaren roten Faden, der zum Ventilator-Video passt:
+**„Wie funktioniert X wirklich?“ bei Alltagsmaschinen**, oft mit Strömungsmaschine
+oder Wärme im Kern (Ventilator, Föhn, Zahnarztturbine, PC-Lüfter, Kaffeemaschine).
+Dazu kommt ein zweiter Strang aus **Technischer Mechanik und FEM** für Studierende.
+Beides verträgt sich mit „Ein Ingenieur rechnet Alltagsdinge nach“ (s. u.).
+
+| Eintrag (wörtlich gekürzt) | Status / Brief | Einschätzung |
+|---|---|---|
+| Wie funktioniert ein Ventilator, eigentlich erhitzt er die Luft! Konvektion | ✅ **erledigt**: Short + Long in `data/processed/` | Das erste Video der Liste ist schon gebaut |
+| Konvektion etc. | Folge-Material zum Ventilator, Bezug in [09](briefs/09_pc-luefter.md) und [11](briefs/11_foen.md) | Kein eigenes Video, sondern der Faden durch 09/11 |
+| Wie funktioniert ein Fön, auch thermodynamisch | **A**: [11](briefs/11_foen.md) | Ideale Fortsetzung des Ventilators, gleiche Grafiken |
+| Wie läuft die Turbomaschine im Zahnarztbohrer | **A**: [10](briefs/10_zahnarztturbine.md) | Stärkster Hook der Liste („400.000 U/min“) |
+| … warum dort eine Radialturbine: Fliehkraft, Umfangsgeschw., Bauraum | in [10](briefs/10_zahnarztturbine.md) | Richtige Begründung, siehe Brief. Bauart noch prüfen |
+| Wie funktioniert die Lüfterkonfiguration im Gaming-PC | **A**: [09](briefs/09_pc-luefter.md) | Größte Zielgruppe der Liste |
+| Wie funktioniert eine Kaffeemaschine innerlich | **A**: [08](briefs/08_kaffeemaschine.md) | „Keine Pumpe“ ist ein starker Überraschungs-Hook, wenig Aufwand |
+| Schubmittelpunkt vs. Massenmittelpunkt, Punktmasse, Schwerpunkt, Mittelpunkt | **A**: [12a](briefs/12_tm-reihe.md) | TM-Reihe, Folge 1 |
+| Statisches Moment, Flächenträgheitsmoment, Massenträgheitsmoment | [12b](briefs/12_tm-reihe.md) | TM-Reihe |
+| Steiner-Anteil (steht **zweimal** in der Liste) | [12c](briefs/12_tm-reihe.md) | Doppelt, zusammengeführt. Den zweiten Eintrag kann man löschen |
+| Schubflussverlauf versch. Profile | [12d](briefs/12_tm-reihe.md) | TM-Reihe, schließt den Kreis zum Schubmittelpunkt |
+| Mohrscher Spannungskreis und Ableitung der Versagenshypothesen | [12e](briefs/12_tm-reihe.md) | Animation, die es so im Lehrbuch nicht gibt |
+| Cousinenformel | ❓ **unklar**, siehe [12](briefs/12_tm-reihe.md) | Vermutlich Diktierfehler (Kesselformel? Kosinussatz? Bredt?) |
+| Video on numerical singularities in FEM | **A**: [13](briefs/13_fem-singularitaeten-bruchmechanik.md) | Stark für Ingenieurs-Publikum, Zahlen selbst rechnen |
+| Rissimulationen, Rissfortschritt, Bruchmechanik | in [13](briefs/13_fem-singularitaeten-bruchmechanik.md) | Natürliche Fortsetzung der Singularität |
+| ICE-Unglück aus ingenieurstechnischer Sicht, Konstruktionsfehler, mit Quellen | **A (Long-Form)**: [14](briefs/14_ice-unglueck.md) | Annahme: Eschede 1998. Hohe Sorgfaltspflicht, Monetarisierung evtl. eingeschränkt |
+| Was macht Leica-Kameras so besonders? | **B** | Optik-Thema mit Potenzial (Messsucher-Mechanik, Linsenrechnung), aber Gefahr, wie Werbung zu wirken. Nur mit eigener Messung oder Zerlegung |
+| Gemini TTS | **Pipeline-Aufgabe**, kein Video, s. u. | |
+| Video cutter breaking down videos or episodes | **Tool-Idee**, kein Video | Gehört in die Projekt-, nicht in die Videoliste |
+| Mortal Kombat Music Edit awesome 2D | **C** | Fremdes Spiel-IP plus Musik bedeutet Content ID, keine Monetarisierung, passt nicht zum Kanal |
+
+### Pipeline-Aufgabe: Gemini TTS
+
+MoneyPrinterTurbo kann Gemini TTS schon (`app/services/voice.py`, Stimmen `gemini:…`),
+aber das Modell ist auf `gemini-2.5-flash-preview-tts` **fest verdrahtet**. Laut
+`docs/PLAYBOOK.md` §8 liefern `gemini-2.5-*`-Modelle für neue Nutzer **404**. Vermutlich
+ist der Pfad also kaputt (nicht getestet, kein API-Key in dieser Session). Vorschlag:
+
+1. Aktuellen TTS-Modellnamen in der Gemini-Doku nachsehen und einmal manuell testen.
+2. Nicht MoneyPrinterTurbo patchen (Upstream-Merges), sondern `fanvideo/narrate.py` ein
+   Backend `--tts gemini` geben. Das Design „eine Synthese pro Zeile, Dauer messen“
+   funktioniert mit jeder TTS, also auch mit eigener Stimme (TRENDS.md §4).
+3. Vergleich mit Edge TTS an **einem** Skript: Klang, Kosten, Determinismus der Längen.
 
 ## Die Positionierung, die schon in den Notizen steckt
 
@@ -34,7 +74,17 @@ Spalten: **Fit** heißt, die Manim-Pipeline trägt das Video, also Rechnung plus
 wenig Stock-Material. **Hook** heißt, ein Laie klickt auf den Titel. **Aufwand** ist eine
 grobe Schätzung relativ zum Ventilator-Short.
 
-### A: als Nächstes, Brief liegt vor
+### Empfohlene Reihenfolge über alle Listen
+
+1. **[08 Kaffeemaschine](briefs/08_kaffeemaschine.md)**: wenig Aufwand, starker Hook, sofort machbar
+2. **[11 Föhn](briefs/11_foen.md)**: nutzt die Ventilator-Grafiken, Messung zu Hause
+3. **[10 Zahnarztturbine](briefs/10_zahnarztturbine.md)**: dein Fachgebiet, bester Hook
+4. **[09 PC-Lüfter](briefs/09_pc-luefter.md)**: größte Zielgruppe
+5. **[12 TM-Reihe](briefs/12_tm-reihe.md)**: fünf Shorts am Stück, wenn die Pipeline läuft
+6. **[13 FEM/Bruchmechanik](briefs/13_fem-singularitaeten-bruchmechanik.md)** → **[14 ICE](briefs/14_ice-unglueck.md)**: als zusammenhängender Long-Form-Bogen
+7. Danach die „Energy = Money“-Folgen aus den Nebenlisten (unten)
+
+### A aus den Nebenlisten, Brief liegt vor
 
 | # | Idee (Quelle) | Arbeitstitel | Fit | Hook | Aufwand | Brief |
 |---|---|---|---|---|---|---|
@@ -46,7 +96,7 @@ grobe Schätzung relativ zum Ventilator-Short.
 | 6 | Warum NACA, geht auch anders? (Projekt) | *Why do we still use 1930s wing shapes?* | ●●● | ●●○ | ●● | [06](briefs/06_naca.md) |
 | 7 | Topologieoptimierung coden / „Topologieoptimierung fürs Programmieren“ (Ideen, Relevante Interessen) | *Let physics design the part: topology optimisation in 88 lines* | ●●● | ●●○ | ●●● | [07](briefs/07_topologieoptimierung.md) |
 
-**Reihenfolge-Empfehlung:** 1 → 3 → 2 als Serie „Energy = Money“. Die drei teilen
+**Innerhalb der Nebenlisten:** 1 → 3 → 2 als Serie „Energy = Money“. Die drei teilen
 Grafiken (kWh-Balken, €-Zähler), also lohnt sich die Arbeit in `kit.py` dreimal.
 Danach 5, weil die Frage viral geht und die Physik hart ist. 4 und 6 sind
 Nischen-Deepdives für den Long-Form-Kanal.
