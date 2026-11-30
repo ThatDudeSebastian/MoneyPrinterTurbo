@@ -48,6 +48,12 @@ zwischen glaubwürdig und „eh, nicht ganz“.
 4. Warum radial: Fliehkraft-Pfeile längs der Schaufel (Zug) vs. quer (Biegung).
 5. Schluss: „No motor, no electricity, just air.“
 
+## Explosionsansicht
+
+Gehäuse auf `ghost`, Innenteile per `move` auseinander. Werkzeug: `explode/` (NX →
+STEP → Blender). Die Innenteile eines echten Geräts als Referenz zerlegen und
+fotografieren, dann nachmodellieren. Keine heruntergeladenen Modelle mit unklarer Lizenz.
+
 ## Vor dem Skript prüfen
 
 - [ ] Drehzahl, Antriebsdruck, Rotordurchmesser und Lagerart (Keramik-Kugellager

@@ -36,6 +36,14 @@ Thermostat (Bimetall) und eine Thermosicherung.
 5. Bonus: Dasselbe Element ist die Warmhalteplatte. Darum schmeckt Kaffee nach 1 h verbrannt.
 6. Schlusszahl: 3 ct Energie pro Liter.
 
+## Explosionsansicht (Blender)
+
+Der Ablauf existiert schon als Demo: `explode/plans/coffee_machine.json` (Deckel ab →
+Kanne raus → Kopf hoch → Filter raus → Gehäuse durchsichtig → Tank zurück → Platte hoch →
+Heizrohr vor). Das Demo-Modell ist aber **schematisch**. Für das Video die echte
+Maschine aufmessen, in NX nachmodellieren, als STEP exportieren und den Plan auf die
+Cues der Narration (`"at": "cue:N"`) umstellen. Siehe `explode/README.md`.
+
 ## Vor dem Skript prüfen
 
 - [ ] Aufbau an einem echten Gerät oder an einer Teardown-Quelle bestätigen. Es gibt

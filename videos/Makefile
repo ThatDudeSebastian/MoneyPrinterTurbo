@@ -30,6 +30,10 @@ ROOT := $(abspath $(CURDIR)/..)
 PY   ?= $(ROOT)/.venv/$(VENV_BIN)/python$(EXE)
 MPY  ?= $(ROOT)/.mvenv/$(VENV_BIN)/python$(EXE)
 export MPY                          # build_thumbs.sh reads it
+# CadQuery (STEP -> GLB) and Blender-as-a-module (bpy), each in its own venv
+CQPY ?= $(ROOT)/.cqvenv/$(VENV_BIN)/python$(EXE)
+BPY  ?= $(ROOT)/.bvenv/$(VENV_BIN)/python$(EXE)
+PLAN ?= plans/coffee_machine.json
 
 MOD          := fanvideo
 SHORT_RENDER := $(MOD)/media/videos/fan_short/1920p60/FanShort.mp4
@@ -42,7 +46,7 @@ INPUTS := data/raw/2_narration.mp3 data/raw/3_narration.mp3 \
           data/interim/2_render-master_16x9.mp4 \
           data/interim/3_render-master_no-captions.mp4
 
-.PHONY: all inputs check review narrate render render-long mux mux-long thumbs upload clean
+.PHONY: explode explode-demo all inputs check review narrate render render-long mux mux-long thumbs upload clean
 
 all: inputs check render mux thumbs upload
 
@@ -104,5 +108,16 @@ upload:
 	cp reports/figures/thumbnail_16x9.png reports/upload/
 	@echo "reports/upload/ ready - open UPLOAD.md and work top to bottom"
 
+# Exploded views (explode/README.md). explode-demo runs the whole path on the
+# generated coffee machine; explode runs one plan: make explode ARGS="--still 4"
+explode-demo:
+	cd explode && "$(CQPY)" demo_model.py
+	cd explode && "$(CQPY)" step2glb.py models/coffee_machine.step
+	cd explode && "$(BPY)" explode.py plans/coffee_machine.json --check
+	cd explode && "$(BPY)" explode.py plans/coffee_machine.json --contact 8 --scale 0.25 --samples 16
+
+explode:
+	cd explode && "$(BPY)" explode.py $(PLAN) $(or $(ARGS),--check)
+
 clean:
-	rm -rf $(MOD)/media $(MOD)/__pycache__
+	rm -rf $(MOD)/media $(MOD)/__pycache__ explode/renders explode/__pycache__

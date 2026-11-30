@@ -36,6 +36,12 @@ ist Originalinhalt und macht den Hook unangreifbar.
 4. Warum die Luft warm sein muss: Warme Luft nimmt mehr Wasserdampf auf (Sättigungskurve).
 5. Twist: Kalte Stufe trocknet auch, nur langsamer. Strömung allein reicht, Wärme beschleunigt.
 
+## Explosionsansicht
+
+Gehäuse auf `ghost`, Innenteile per `move` auseinander. Werkzeug: `explode/` (NX →
+STEP → Blender). Die Innenteile eines echten Geräts als Referenz zerlegen und
+fotografieren, dann nachmodellieren. Keine heruntergeladenen Modelle mit unklarer Lizenz.
+
 ## Vor dem Skript prüfen
 
 - [ ] ΔT und Wassermenge messen (s. o.).

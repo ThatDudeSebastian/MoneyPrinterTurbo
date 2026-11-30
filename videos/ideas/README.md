@@ -35,7 +35,7 @@ Beides verträgt sich mit „Ein Ingenieur rechnet Alltagsdinge nach“ (s. u.).
 | Video on numerical singularities in FEM | **A**: [13](briefs/13_fem-singularitaeten-bruchmechanik.md) | Stark für Ingenieurs-Publikum, Zahlen selbst rechnen |
 | Rissimulationen, Rissfortschritt, Bruchmechanik | in [13](briefs/13_fem-singularitaeten-bruchmechanik.md) | Natürliche Fortsetzung der Singularität |
 | ICE-Unglück aus ingenieurstechnischer Sicht, Konstruktionsfehler, mit Quellen | **A (Long-Form)**: [14](briefs/14_ice-unglueck.md) | Annahme: Eschede 1998. Hohe Sorgfaltspflicht, Monetarisierung evtl. eingeschränkt |
-| Was macht Leica-Kameras so besonders? | **B** | Optik-Thema mit Potenzial (Messsucher-Mechanik, Linsenrechnung), aber Gefahr, wie Werbung zu wirken. Nur mit eigener Messung oder Zerlegung |
+| Was macht Leica-Kameras so besonders? | **B → A mit Explosionsansicht** | Öffentliches CAD der Gehäuse gibt es nicht. Der starke Weg sind die **Objektive**: Linsenpatente veröffentlichen die komplette optische Rechnung (Radien, Dicken, Glassorten). Ein explodiertes Objektiv daraus ist exakt, eigen und nachprüfbar. Werkzeug: `explode/README.md` |
 | Gemini TTS | **Pipeline-Aufgabe**, kein Video, s. u. | |
 | Video cutter breaking down videos or episodes | **Tool-Idee**, kein Video | Gehört in die Projekt-, nicht in die Videoliste |
 | Mortal Kombat Music Edit awesome 2D | **C** | Fremdes Spiel-IP plus Musik bedeutet Content ID, keine Monetarisierung, passt nicht zum Kanal |
