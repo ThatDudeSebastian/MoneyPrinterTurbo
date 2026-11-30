@@ -1,0 +1,15 @@
+{
+  "model": "../models/generated/tm_profiles.glb",
+  "camera": {
+    "azimuth": 30,
+    "elevation": 20,
+    "fit": 1.0,
+    "orbit": 40
+  },
+  "materials": {
+    "solid_square_same_area": "steel_brushed",
+    "*": "steel_brushed"
+  },
+  "steps": [],
+  "duration": 6
+}

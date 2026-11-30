@@ -36,6 +36,13 @@ def walk(node, depth=0, out=None):
     return out
 
 
+def convert(step, out, tol=0.02, ang=0.1):
+    """STEP file -> GLB file; returns the imported assembly (for its name tree)."""
+    assy = cq.Assembly.importStep(str(step))
+    assy.export(str(out), tolerance=tol, angularTolerance=ang)
+    return assy
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step")
@@ -46,8 +53,7 @@ def main():
 
     src = pathlib.Path(a.step)
     out = pathlib.Path(a.out) if a.out else src.with_suffix(".glb")
-    assy = cq.Assembly.importStep(str(src))
-    assy.export(str(out), tolerance=a.tol, angularTolerance=a.ang)
+    assy = convert(src, out, a.tol, a.ang)
 
     print(f"wrote {out} ({out.stat().st_size / 1e6:.1f} MB, tol={a.tol}, ang={a.ang})")
     print("names for the explode plan:")

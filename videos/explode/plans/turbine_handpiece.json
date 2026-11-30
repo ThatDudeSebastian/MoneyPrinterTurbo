@@ -1,0 +1,87 @@
+{
+  "model": "../models/generated/turbine_handpiece.glb",
+  "camera": {
+    "azimuth": 30,
+    "elevation": 25,
+    "fit": 1.0,
+    "orbit": 30
+  },
+  "materials": {
+    "head_housing": "steel_brushed",
+    "cap": "steel_brushed",
+    "turbine_rotor": "brass",
+    "spindle": "steel_brushed",
+    "*_outer": "steel_brushed",
+    "*_inner": "steel_brushed",
+    "*_balls": "aluminium",
+    "*_o_ring": "rubber_black",
+    "bur": "brass",
+    "drive_air_channel": "plastic_clear",
+    "spray_channel": "plastic_clear"
+  },
+  "steps": [
+    {
+      "at": 0.6,
+      "parts": [
+        "head_housing"
+      ],
+      "ghost": 0.18,
+      "dur": 1.0,
+      "label": "housing see-through: air in through the neck"
+    },
+    {
+      "at": 1.8,
+      "parts": [
+        "cap"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.45,
+      "label": "cap"
+    },
+    {
+      "at": 2.6,
+      "parts": [
+        "upper_bearing_*"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.33,
+      "label": "upper bearing"
+    },
+    {
+      "at": 3.4,
+      "parts": [
+        "turbine_rotor",
+        "spindle",
+        "bur"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.22,
+      "label": "turbine wheel: 400,000 rpm"
+    },
+    {
+      "at": 4.4,
+      "parts": [
+        "lower_bearing_*"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.1,
+      "label": "lower bearing"
+    }
+  ]
+}

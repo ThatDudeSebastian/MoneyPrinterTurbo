@@ -1,0 +1,14 @@
+{
+  "model": "../models/generated/naca_sections.glb",
+  "camera": {
+    "azimuth": 80,
+    "elevation": 12,
+    "fit": 1.0,
+    "orbit": 20
+  },
+  "materials": {
+    "*": "aluminium"
+  },
+  "steps": [],
+  "duration": 6
+}

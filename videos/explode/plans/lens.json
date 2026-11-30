@@ -1,0 +1,120 @@
+{
+  "model": "../models/generated/lens.glb",
+  "camera": {
+    "azimuth": 70,
+    "elevation": 28,
+    "fit": 1.0,
+    "orbit": 20
+  },
+  "materials": {
+    "element_*": "lens_glass",
+    "barrel": "plastic_black",
+    "front_retainer": "plastic_black",
+    "spacer_*": "plastic_black",
+    "iris": "plastic_black"
+  },
+  "steps": [
+    {
+      "at": 0.6,
+      "parts": [
+        "barrel"
+      ],
+      "ghost": 0.15,
+      "dur": 1.0,
+      "label": "barrel see-through"
+    },
+    {
+      "at": 1.6,
+      "parts": [
+        "front_retainer"
+      ],
+      "move": [
+        0,
+        1,
+        0
+      ],
+      "dist": 0.91,
+      "label": ""
+    },
+    {
+      "at": 2.0,
+      "parts": [
+        "element_1"
+      ],
+      "move": [
+        0,
+        1,
+        0
+      ],
+      "dist": 0.66,
+      "label": "front element"
+    },
+    {
+      "at": 2.4,
+      "parts": [
+        "spacer_1"
+      ],
+      "move": [
+        0,
+        1,
+        0
+      ],
+      "dist": 0.42,
+      "label": ""
+    },
+    {
+      "at": 2.8,
+      "parts": [
+        "element_2",
+        "element_3"
+      ],
+      "move": [
+        0,
+        1,
+        0
+      ],
+      "dist": 0.32,
+      "label": "cemented doublet"
+    },
+    {
+      "at": 3.4,
+      "parts": [
+        "element_6"
+      ],
+      "move": [
+        0,
+        -1,
+        0
+      ],
+      "dist": 0.66,
+      "label": "rear element"
+    },
+    {
+      "at": 3.8,
+      "parts": [
+        "spacer_2"
+      ],
+      "move": [
+        0,
+        -1,
+        0
+      ],
+      "dist": 0.42,
+      "label": ""
+    },
+    {
+      "at": 4.2,
+      "parts": [
+        "element_4",
+        "element_5"
+      ],
+      "move": [
+        0,
+        -1,
+        0
+      ],
+      "dist": 0.32,
+      "label": "cemented doublet"
+    }
+  ]
+}

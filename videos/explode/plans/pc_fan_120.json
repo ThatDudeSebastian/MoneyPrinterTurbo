@@ -1,0 +1,100 @@
+{
+  "model": "../models/generated/pc_fan_120.glb",
+  "camera": {
+    "azimuth": 25,
+    "elevation": 35,
+    "fit": 1.0,
+    "orbit": 30
+  },
+  "materials": {
+    "frame": "plastic_black",
+    "rotor": "plastic_black",
+    "magnet_ring": "steel_brushed",
+    "stator": "brass",
+    "pcb": "paint_red",
+    "sleeve_bearing": "brass",
+    "shaft": "steel_brushed",
+    "pad_*": "rubber_black"
+  },
+  "steps": [
+    {
+      "at": 0.8,
+      "parts": [
+        "pad_*"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.12,
+      "label": "pads"
+    },
+    {
+      "at": 1.6,
+      "parts": [
+        "rotor",
+        "shaft"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.62,
+      "label": "rotor: blades + hub, one part"
+    },
+    {
+      "at": 2.6,
+      "parts": [
+        "magnet_ring"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.44,
+      "label": "magnets"
+    },
+    {
+      "at": 3.4,
+      "parts": [
+        "sleeve_bearing"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.32,
+      "label": "bearing"
+    },
+    {
+      "at": 4.2,
+      "parts": [
+        "stator"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.2,
+      "label": "stator"
+    },
+    {
+      "at": 5.0,
+      "parts": [
+        "pcb"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.08,
+      "label": "driver board"
+    }
+  ]
+}

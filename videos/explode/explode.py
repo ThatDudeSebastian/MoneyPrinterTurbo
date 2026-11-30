@@ -49,6 +49,9 @@ MATERIALS = {
                        "Transmission Weight": 1.0, "IOR": 1.49},
     "glass":          {"Base Color": (1.0, 1.0, 1.0), "Roughness": 0.0,
                        "Transmission Weight": 1.0, "IOR": 1.45},
+    # optical glass reads as nothing on a dark set; a faint tint and coat give it edges
+    "lens_glass":     {"Base Color": (0.80, 0.92, 1.00), "Roughness": 0.02,
+                       "Transmission Weight": 1.0, "IOR": 1.52, "Coat Weight": 0.6},
     "steel_brushed":  {"Base Color": (0.62, 0.62, 0.62), "Metallic": 1.0, "Roughness": 0.28,
                        "Anisotropic": 0.6},
     "aluminium":      {"Base Color": (0.91, 0.92, 0.92), "Metallic": 1.0, "Roughness": 0.22},
@@ -119,6 +122,14 @@ def own_material(o, spec):
     o.data.materials.clear()
     o.data.materials.append(mat)
     return mat
+
+
+def material_for(name, table):
+    """Exact name first, then the first fnmatch pattern ("ball_*") that fits."""
+    if name in table:
+        return table[name]
+    import fnmatch
+    return next((v for k, v in table.items() if fnmatch.fnmatchcase(name, k)), None)
 
 
 def stage(size, centre):
@@ -260,6 +271,8 @@ def overlaps(final):
     names = sorted(boxes)
     for i, a in enumerate(names):
         for b in names[i + 1:]:
+            if final[a] == final[b]:            # moved together, e.g. a gear and its shaft
+                continue
             (al, ah), (bl, bh) = boxes[a], boxes[b]
             if all(al[k] < bh[k] and bl[k] < ah[k] for k in range(3)):
                 out.append((a, b))
@@ -344,7 +357,7 @@ def main():
     n_parts = len(meshes())
 
     for o in meshes():
-        own_material(o, plan.get("materials", {}).get(o.name))
+        own_material(o, material_for(o.name, plan.get("materials", {})))
     final = animate(plan, hits, size)
     # animate() leaves every part at its LAST keyed position; go back to frame 1
     # before measuring, or the camera fit counts every offset twice.

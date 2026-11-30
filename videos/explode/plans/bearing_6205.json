@@ -1,0 +1,12 @@
+{
+  "model": "../models/generated/bearing_6205.glb",
+  "camera": {"azimuth": 20, "elevation": 38, "fit": 1.0, "orbit": 30},
+  "materials": {"outer_ring": "steel_brushed", "inner_ring": "steel_brushed", "cage": "brass",
+                "seal_front": "rubber_red", "seal_back": "rubber_red"},
+  "steps": [
+    {"at": 0.8, "parts": ["seal_front"], "move": [0, 0, 1], "dist": 1.3, "label": "seal off"},
+    {"at": 2.0, "parts": ["inner_ring"], "move": [0, 0, 1], "dist": 0.95, "label": "inner ring = sun"},
+    {"at": 3.2, "parts": ["cage", "ball_*"], "move": [0, 0, 1], "dist": 0.5, "label": "balls + cage = planets + carrier"},
+    {"at": 4.4, "parts": ["cage"], "move": [0, 0, 1], "dist": 0.18, "label": "cage lifts off the balls"}
+  ]
+}

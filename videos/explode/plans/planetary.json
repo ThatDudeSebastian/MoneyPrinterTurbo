@@ -1,0 +1,46 @@
+{
+  "model": "../models/generated/planetary.glb",
+  "camera": {
+    "azimuth": 25,
+    "elevation": 35,
+    "fit": 1.0,
+    "orbit": 30
+  },
+  "materials": {
+    "ring_gear": "steel_brushed",
+    "sun": "steel_brushed",
+    "carrier": "brass",
+    "planet_*": "aluminium",
+    "sun_shaft": "steel_brushed",
+    "output_shaft": "steel_brushed"
+  },
+  "steps": [
+    {
+      "at": 0.8,
+      "parts": [
+        "sun",
+        "sun_shaft"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.9,
+      "label": "sun"
+    },
+    {
+      "at": 2.0,
+      "parts": [
+        "planet_*"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.45,
+      "label": "planets"
+    }
+  ]
+}

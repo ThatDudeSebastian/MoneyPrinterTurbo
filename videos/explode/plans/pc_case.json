@@ -1,0 +1,61 @@
+{
+  "model": "../models/generated/pc_case.glb",
+  "camera": {
+    "azimuth": -50,
+    "elevation": 15,
+    "fit": 1.0,
+    "orbit": 20
+  },
+  "materials": {
+    "chassis": "plastic_black",
+    "glass_panel": "glass",
+    "mesh_front": "plastic_black",
+    "dust_filter": "aluminium",
+    "*_fan*": "plastic_black",
+    "motherboard": "paint_red",
+    "cpu_cooler": "aluminium",
+    "gpu": "steel_brushed",
+    "psu*": "rubber_black"
+  },
+  "steps": [
+    {
+      "at": 0.8,
+      "parts": [
+        "glass_panel"
+      ],
+      "move": [
+        -1,
+        0,
+        0
+      ],
+      "dist": 0.4,
+      "label": "side panel"
+    },
+    {
+      "at": 2.0,
+      "parts": [
+        "mesh_front"
+      ],
+      "move": [
+        0,
+        -1,
+        0
+      ],
+      "dist": 0.4,
+      "label": "mesh front"
+    },
+    {
+      "at": 2.8,
+      "parts": [
+        "dust_filter"
+      ],
+      "move": [
+        0,
+        -1,
+        0
+      ],
+      "dist": 0.22,
+      "label": "filter: the reason for positive pressure"
+    }
+  ]
+}

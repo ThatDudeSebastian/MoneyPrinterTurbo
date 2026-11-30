@@ -1,0 +1,90 @@
+{
+  "model": "../models/generated/ergometer.glb",
+  "camera": {
+    "azimuth": 55,
+    "elevation": 18,
+    "fit": 1.0,
+    "orbit": 25
+  },
+  "materials": {
+    "crank_*": "aluminium",
+    "pedal_*": "rubber_black",
+    "crank_axle": "steel_brushed",
+    "drive_pulley": "aluminium",
+    "belt": "rubber_black",
+    "small_pulley": "steel_brushed",
+    "flywheel_shaft": "steel_brushed",
+    "flywheel": "paint_red",
+    "generator_magnets": "steel_brushed",
+    "generator_stator": "brass"
+  },
+  "steps": [
+    {
+      "at": 0.8,
+      "parts": [
+        "crank_right",
+        "pedal_right"
+      ],
+      "move": [
+        1,
+        0,
+        0
+      ],
+      "dist": 0.18,
+      "label": "crank"
+    },
+    {
+      "at": 0.8,
+      "parts": [
+        "crank_left",
+        "pedal_left"
+      ],
+      "move": [
+        -1,
+        0,
+        0
+      ],
+      "dist": 0.18,
+      "label": ""
+    },
+    {
+      "at": 2.0,
+      "parts": [
+        "belt"
+      ],
+      "move": [
+        1,
+        0,
+        0
+      ],
+      "dist": 0.25,
+      "label": "belt: 9:1 step-up"
+    },
+    {
+      "at": 3.2,
+      "parts": [
+        "generator_stator"
+      ],
+      "move": [
+        -1,
+        0,
+        0
+      ],
+      "dist": 0.3,
+      "label": "generator stator"
+    },
+    {
+      "at": 4.0,
+      "parts": [
+        "generator_magnets"
+      ],
+      "move": [
+        -1,
+        0,
+        0
+      ],
+      "dist": 0.18,
+      "label": "magnets on the flywheel"
+    }
+  ]
+}

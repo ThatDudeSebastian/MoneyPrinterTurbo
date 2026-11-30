@@ -1,0 +1,107 @@
+{
+  "model": "../models/generated/desk_fan.glb",
+  "camera": {
+    "azimuth": -35,
+    "elevation": 12,
+    "fit": 1.0,
+    "orbit": 30
+  },
+  "materials": {
+    "base": "plastic_white",
+    "stand": "plastic_white",
+    "motor_housing": "plastic_white",
+    "front_cover": "plastic_white",
+    "tilt_joint": "plastic_black",
+    "stator": "brass",
+    "rotor": "steel_brushed",
+    "shaft": "steel_brushed",
+    "bearing_*": "steel_brushed",
+    "blade_hub": "plastic_white",
+    "blades": "plastic_clear",
+    "spinner": "plastic_white",
+    "guard_*": "steel_brushed"
+  },
+  "steps": [
+    {
+      "at": 0.8,
+      "parts": [
+        "guard_front"
+      ],
+      "move": [
+        0,
+        -1,
+        0
+      ],
+      "dist": 0.75,
+      "label": "front guard"
+    },
+    {
+      "at": 1.8,
+      "parts": [
+        "spinner"
+      ],
+      "move": [
+        0,
+        -1,
+        0
+      ],
+      "dist": 0.5,
+      "label": "spinner"
+    },
+    {
+      "at": 2.6,
+      "parts": [
+        "blades",
+        "blade_hub"
+      ],
+      "move": [
+        0,
+        -1,
+        0
+      ],
+      "dist": 0.28,
+      "label": "blades"
+    },
+    {
+      "at": 3.8,
+      "parts": [
+        "motor_housing"
+      ],
+      "move": [
+        0,
+        1,
+        0
+      ],
+      "dist": 0.45,
+      "label": "housing back"
+    },
+    {
+      "at": 5.0,
+      "parts": [
+        "stator"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.32,
+      "label": "stator: the copper is where the heat comes from"
+    },
+    {
+      "at": 6.0,
+      "parts": [
+        "rotor",
+        "shaft",
+        "bearing_*"
+      ],
+      "move": [
+        0,
+        -1,
+        0
+      ],
+      "dist": 0.12,
+      "label": "rotor"
+    }
+  ]
+}

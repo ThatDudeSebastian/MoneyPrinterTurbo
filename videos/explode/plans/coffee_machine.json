@@ -1,25 +1,140 @@
 {
-  "model": "../models/coffee_machine.glb",
-  "units": "mm",
-  "srt": null,
-  "fps": 30,
-  "resolution": [1080, 1920],
-  "samples": 64,
-  "camera": {"azimuth": 38, "elevation": 16, "fit": 1.05, "orbit": 25},
+  "model": "../models/generated/coffee_machine.glb",
+  "camera": {
+    "azimuth": 38,
+    "elevation": 16,
+    "fit": 1.05,
+    "orbit": 25
+  },
   "materials": {
-    "base": "plastic_black", "column": "plastic_black", "head": "plastic_black",
-    "lid": "plastic_black", "water_tank": "plastic_clear", "hot_plate": "steel_brushed",
-    "heater_tube": "aluminium", "check_valve": "rubber_red", "riser": "aluminium",
-    "filter_basket": "plastic_yellow", "carafe": "glass"
+    "base": "plastic_black",
+    "column": "plastic_black",
+    "head": "plastic_black",
+    "lid": "plastic_black",
+    "water_tank": "plastic_clear",
+    "hot_plate": "steel_brushed",
+    "water_tube": "aluminium",
+    "heating_element": "brass",
+    "check_valve": "rubber_red",
+    "riser": "aluminium",
+    "filter_basket": "plastic_yellow",
+    "carafe": "glass"
   },
   "steps": [
-    {"at": 0.8, "parts": ["lid"],           "move": [0, 0, 1],  "dist": 0.30, "label": "lid off"},
-    {"at": 1.8, "parts": ["carafe"],        "move": [0, -1, 0], "dist": 0.55, "label": "carafe out"},
-    {"at": 2.8, "parts": ["head", "lid"],   "move": [0, 0, 1],  "dist": 0.40, "label": "head up"},
-    {"at": 3.4, "parts": ["filter_basket"], "move": [0, -1, 1], "dist": 0.35, "label": "filter out"},
-    {"at": 4.6, "parts": ["column", "base"], "ghost": 0.12, "dur": 1.0, "label": "housing see-through"},
-    {"at": 6.0, "parts": ["water_tank"],    "move": [0, 1, 0.4], "dist": 0.45, "label": "tank back"},
-    {"at": 7.2, "parts": ["hot_plate"],     "move": [0, 0, 1],  "dist": 0.22, "label": "plate up"},
-    {"at": 7.8, "parts": ["heater_tube"],   "move": [0, -1, 0], "dist": 0.30, "label": "heater forward"}
+    {
+      "at": 0.8,
+      "parts": [
+        "lid"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.3,
+      "label": "lid off"
+    },
+    {
+      "at": 1.8,
+      "parts": [
+        "carafe"
+      ],
+      "move": [
+        0,
+        -1,
+        0
+      ],
+      "dist": 0.55,
+      "label": "carafe out"
+    },
+    {
+      "at": 2.8,
+      "parts": [
+        "head",
+        "lid"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.4,
+      "label": "head up"
+    },
+    {
+      "at": 3.4,
+      "parts": [
+        "filter_basket"
+      ],
+      "move": [
+        0,
+        -1,
+        1
+      ],
+      "dist": 0.35,
+      "label": "filter out"
+    },
+    {
+      "at": 4.6,
+      "parts": [
+        "column",
+        "base"
+      ],
+      "ghost": 0.12,
+      "dur": 1.0,
+      "label": "housing see-through"
+    },
+    {
+      "at": 6.0,
+      "parts": [
+        "water_tank"
+      ],
+      "move": [
+        0,
+        1,
+        0.4
+      ],
+      "dist": 0.45,
+      "label": "tank back"
+    },
+    {
+      "at": 7.2,
+      "parts": [
+        "hot_plate"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.22,
+      "label": "plate up"
+    },
+    {
+      "at": 7.8,
+      "parts": [
+        "water_tube"
+      ],
+      "move": [
+        0,
+        -1,
+        0
+      ],
+      "dist": 0.3,
+      "label": "water tube forward"
+    },
+    {
+      "at": 8.6,
+      "parts": [
+        "heating_element"
+      ],
+      "move": [
+        0,
+        -1,
+        0
+      ],
+      "dist": 0.62,
+      "label": "heating element further"
+    }
   ]
 }

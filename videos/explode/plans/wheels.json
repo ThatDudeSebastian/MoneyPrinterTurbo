@@ -1,0 +1,44 @@
+{
+  "model": "../models/generated/wheels.glb",
+  "camera": {
+    "azimuth": 20,
+    "elevation": 35,
+    "fit": 1.0,
+    "orbit": 20
+  },
+  "materials": {
+    "*_wheel_centre": "steel_brushed",
+    "*_tyre": "steel_brushed",
+    "*_rubber_elements": "rubber_black",
+    "*_clamp_ring": "steel_brushed",
+    "monobloc_wheel": "steel_brushed"
+  },
+  "steps": [
+    {
+      "at": 1.0,
+      "parts": [
+        "resilient_tyre"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.14,
+      "label": "tyre"
+    },
+    {
+      "at": 2.2,
+      "parts": [
+        "resilient_rubber_elements"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.07,
+      "label": "rubber elements"
+    }
+  ]
+}

@@ -46,7 +46,7 @@ INPUTS := data/raw/2_narration.mp3 data/raw/3_narration.mp3 \
           data/interim/2_render-master_16x9.mp4 \
           data/interim/3_render-master_no-captions.mp4
 
-.PHONY: explode explode-demo all inputs check review narrate render render-long mux mux-long thumbs upload clean
+.PHONY: models explode explode-demo all inputs check review narrate render render-long mux mux-long thumbs upload clean
 
 all: inputs check render mux thumbs upload
 
@@ -108,11 +108,17 @@ upload:
 	cp reports/figures/thumbnail_16x9.png reports/upload/
 	@echo "reports/upload/ ready - open UPLOAD.md and work top to bottom"
 
-# Exploded views (explode/README.md). explode-demo runs the whole path on the
-# generated coffee machine; explode runs one plan: make explode ARGS="--still 4"
+# Exploded views (explode/README.md).
+#   make models                 build + check every CAD model -> explode/models/generated/
+#   make models MODELS="lens"   just some
+#   make explode-demo           coffee machine: build, check, draft contact sheet
+#   make explode PLAN=plans/lens.json ARGS="--still 4"
+MODELS ?=
+models:
+	cd explode && "$(CQPY)" build_models.py $(MODELS)
+
 explode-demo:
-	cd explode && "$(CQPY)" demo_model.py
-	cd explode && "$(CQPY)" step2glb.py models/coffee_machine.step
+	cd explode && "$(CQPY)" build_models.py coffee_machine
 	cd explode && "$(BPY)" explode.py plans/coffee_machine.json --check
 	cd explode && "$(BPY)" explode.py plans/coffee_machine.json --contact 8 --scale 0.25 --samples 16
 

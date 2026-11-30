@@ -1,0 +1,128 @@
+{
+  "model": "../models/generated/hair_dryer.glb",
+  "camera": {
+    "azimuth": 30,
+    "elevation": 15,
+    "fit": 1.0,
+    "orbit": 25
+  },
+  "materials": {
+    "housing_*": "plastic_black",
+    "nozzle": "plastic_black",
+    "motor": "steel_brushed",
+    "impeller": "plastic_white",
+    "heater_frame": "plastic_white",
+    "heater_coil": "brass",
+    "thermostat": "paint_red",
+    "switch": "paint_red",
+    "cable": "rubber_black",
+    "inlet_grille": "aluminium"
+  },
+  "steps": [
+    {
+      "at": 0.8,
+      "parts": [
+        "housing_left"
+      ],
+      "move": [
+        -1,
+        0,
+        0
+      ],
+      "dist": 0.35,
+      "label": "shell open"
+    },
+    {
+      "at": 0.8,
+      "parts": [
+        "housing_right"
+      ],
+      "move": [
+        1,
+        0,
+        0
+      ],
+      "dist": 0.35,
+      "label": ""
+    },
+    {
+      "at": 2.2,
+      "parts": [
+        "nozzle"
+      ],
+      "move": [
+        0,
+        -1,
+        0
+      ],
+      "dist": 0.2,
+      "label": "concentrator"
+    },
+    {
+      "at": 2.8,
+      "parts": [
+        "inlet_grille"
+      ],
+      "move": [
+        0,
+        1,
+        0
+      ],
+      "dist": 0.22,
+      "label": "inlet"
+    },
+    {
+      "at": 3.8,
+      "parts": [
+        "heater_coil"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.32,
+      "label": "2000 W coil"
+    },
+    {
+      "at": 4.6,
+      "parts": [
+        "heater_frame",
+        "thermostat"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.16,
+      "label": "mica frame"
+    },
+    {
+      "at": 5.4,
+      "parts": [
+        "impeller"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.1,
+      "label": "fan"
+    },
+    {
+      "at": 5.4,
+      "parts": [
+        "motor"
+      ],
+      "move": [
+        0,
+        1,
+        0
+      ],
+      "dist": 0.1,
+      "label": "motor"
+    }
+  ]
+}

@@ -23,6 +23,20 @@ jobs:
       - run: pip install pytest
       - run: python -m pytest videos/tests -q
 
+  cad-models:
+    name: CAD model library - valid solids, no undeclared overlaps
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q cadquery
+      - name: build_models.py --check-only
+        working-directory: videos/explode
+        run: python build_models.py --check-only
+
   manim-selfchecks:
     name: Scene geometry and thumbnail collisions (Manim)
     runs-on: ubuntu-latest
