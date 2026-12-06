@@ -8,6 +8,7 @@ from .appliances import coffee_machine, desk_fan, hair_dryer
 from .bearing_planetary import bearing_6205, planetary
 from .dental import turbine_handpiece
 from .ergometer import ergometer
+from .handle_dryer import handle_motor_dryer
 from .optics import lens
 from .pc import pc_case, pc_fan_120
 from .structures import fem_bracket, naca_sections, tm_profiles
@@ -17,6 +18,7 @@ REGISTRY = {                     # name -> builder; the brief each one serves is
     "coffee_machine": coffee_machine,        # 08
     "desk_fan": desk_fan,                    # fan video
     "hair_dryer": hair_dryer,                # 11
+    "handle_motor_dryer": handle_motor_dryer,  # 11 - motor in the handle, ring head
     "pc_fan_120": pc_fan_120,                # 09
     "pc_case": pc_case,                      # 09
     "turbine_handpiece": turbine_handpiece,  # 10

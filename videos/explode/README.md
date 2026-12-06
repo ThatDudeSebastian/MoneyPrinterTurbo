@@ -41,6 +41,7 @@ bracket, NACA sections, resilient vs monobloc wheel, lens. Drafts at ⅓ resolut
 | `coffee_machine` | 08 | 12 | schematic; hollow housings, riser through cut holes, water tube + separate heating element |
 | `desk_fan` | fan video | 15 | schematic 300 mm fan; motor internals, two domed wire guards either side of the blade plane |
 | `hair_dryer` | 11 | 11 | schematic; split half-shells, mica cross + swept heater coil, axial impeller |
+| `handle_motor_dryer` | 11 | 31 | **principle model** of the motor-in-the-handle / ring-head architecture (filter, impeller, diffuser, motor, silencers, board, two heater stages, thermistor, fuses, annular slot, magnetic attachment). Generic shape, not a copy of any product; all dimensions assumed |
 | `pc_fan_120` | 09 | 11 | 120×120×25, **105 mm hole pattern** (standard); blades/pitch typical, not a product |
 | `pc_case` | 09 | 13 | proportions only, for the airflow layout |
 | `turbine_handpiece` | 10 | 15 | plausible scale (11 mm head, 7 mm wheel, 1.6 mm bur); bucket shape and type to verify |

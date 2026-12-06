@@ -1,0 +1,201 @@
+{
+  "model": "../models/generated/handle_motor_dryer.glb",
+  "camera": {
+    "azimuth": 32,
+    "elevation": 14,
+    "fit": 0.95,
+    "orbit": 20
+  },
+  "materials": {
+    "handle_shell_*": "plastic_black",
+    "head_outer_shell": "plastic_black",
+    "head_inner_tube": "plastic_black",
+    "rear_cap": "plastic_black",
+    "outlet_lip": "plastic_black",
+    "filter_end_cap": "plastic_black",
+    "attachment_concentrator": "plastic_black",
+    "inlet_filter": "steel_brushed",
+    "cable_strain_relief": "rubber_black",
+    "impeller": "aluminium",
+    "diffuser_vanes": "plastic_white",
+    "motor_can": "steel_brushed",
+    "motor_stator": "brass",
+    "motor_rotor": "steel_brushed",
+    "shaft": "steel_brushed",
+    "bearing_*": "steel_brushed",
+    "silencer_*": "rubber_black",
+    "control_board": "paint_red",
+    "button_*": "plastic_white",
+    "attachment_magnet": "steel_brushed",
+    "heater_carrier": "plastic_white",
+    "heater_stage_*": "brass",
+    "thermistor": "paint_red",
+    "thermal_fuse_*": "plastic_yellow"
+  },
+  "steps": [
+    {
+      "at": 0.6,
+      "parts": [
+        "attachment_concentrator"
+      ],
+      "move": [
+        0,
+        -1,
+        0
+      ],
+      "dist": 0.38,
+      "label": "magnetic concentrator off"
+    },
+    {
+      "at": 1.4,
+      "parts": [
+        "handle_shell_left",
+        "button_*"
+      ],
+      "move": [
+        -1,
+        0,
+        0
+      ],
+      "dist": 0.3,
+      "label": "handle opens"
+    },
+    {
+      "at": 1.4,
+      "parts": [
+        "handle_shell_right"
+      ],
+      "move": [
+        1,
+        0,
+        0
+      ],
+      "dist": 0.3,
+      "label": ""
+    },
+    {
+      "at": 2.4,
+      "parts": [
+        "head_outer_shell",
+        "head_inner_tube",
+        "rear_cap",
+        "outlet_lip",
+        "attachment_magnet",
+        "heater_carrier",
+        "heater_stage_*",
+        "thermistor",
+        "thermal_fuse_*"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.36,
+      "label": "head lifts: motor and fan live in the handle"
+    },
+    {
+      "at": 3.2,
+      "parts": [
+        "head_outer_shell",
+        "rear_cap",
+        "outlet_lip",
+        "head_inner_tube"
+      ],
+      "ghost": 0.06,
+      "dur": 1.0,
+      "label": "annular chamber (several walls stack up: keep each one faint)"
+    },
+    {
+      "at": 3.8,
+      "parts": [
+        "heater_stage_2"
+      ],
+      "move": [
+        0,
+        -1,
+        0
+      ],
+      "dist": 0.34,
+      "label": "outer heater stage"
+    },
+    {
+      "at": 4.2,
+      "parts": [
+        "heater_stage_1"
+      ],
+      "move": [
+        0,
+        -1,
+        0
+      ],
+      "dist": 0.25,
+      "label": "inner heater stage"
+    },
+    {
+      "at": 4.6,
+      "parts": [
+        "heater_carrier"
+      ],
+      "move": [
+        0,
+        -1,
+        0
+      ],
+      "dist": 0.14,
+      "label": "heater carrier"
+    },
+    {
+      "at": 5.4,
+      "parts": [
+        "control_board"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.42,
+      "label": "control board"
+    },
+    {
+      "at": 5.4,
+      "parts": [
+        "silencer_upper"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.32,
+      "label": "silencers"
+    },
+    {
+      "at": 5.4,
+      "parts": [
+        "bearing_upper"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.26,
+      "label": ""
+    },
+    {
+      "at": 5.4,
+      "parts": [
+        "motor_can"
+      ],
+      "move": [
+        0,
+        0,
+        1
+      ],
+      "dist": 0.2,
+      "label": "motor"
+    }
+  ]
+}

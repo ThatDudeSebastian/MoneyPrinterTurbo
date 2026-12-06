@@ -320,6 +320,11 @@ def configure(plan, scale, samples, engine, device="auto"):
         print(f"cycles device: {chosen}")
         sc.cycles.samples = samples or plan["samples"]
         sc.cycles.use_denoising = True
+        # Every ghosted wall is two faces, so a few walls in a row pass the default
+        # of 8 transparent hits, after which a ray stops and renders black. 64
+        # costs nothing where nothing is transparent. (A ghosted part in front of
+        # the dark backdrop still LOOKS dark - that is the backdrop, not this.)
+        sc.cycles.transparent_max_bounces = 64
     sc.render.image_settings.file_format = "PNG"
 
 

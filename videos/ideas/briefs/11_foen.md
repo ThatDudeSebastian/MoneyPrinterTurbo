@@ -38,6 +38,13 @@ ist Originalinhalt und macht den Hook unangreifbar.
 
 ## Explosionsansicht
 
+Zwei Modelle: `hair_dryer` (klassisch, Motor hinter dem Lüfterrad im Lauf) und
+`handle_motor_dryer` (Motor und Filter im Griff, ringförmiger Kopf mit Ringspalt,
+zwei Heizstufen, Thermistor, Thermosicherungen). Das zweite ist ein **Prinzipmodell**
+der öffentlich beschriebenen Bauweise, keine Kopie eines Produkts. Das Design solcher
+Geräte ist geschützt, und ihre Innenmaße sind nicht öffentlich. Präzise wird es erst
+mit einem selbst zerlegten Gerät.
+
 Gehäuse auf `ghost`, Innenteile per `move` auseinander. Werkzeug: `explode/` (NX →
 STEP → Blender). Die Innenteile eines echten Geräts als Referenz zerlegen und
 fotografieren, dann nachmodellieren. Keine heruntergeladenen Modelle mit unklarer Lizenz.
