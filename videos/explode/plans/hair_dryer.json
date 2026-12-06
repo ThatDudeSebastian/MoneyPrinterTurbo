@@ -1,8 +1,8 @@
 {
   "model": "../models/generated/hair_dryer.glb",
   "camera": {
-    "azimuth": 30,
-    "elevation": 15,
+    "azimuth": 20,
+    "elevation": 24,
     "fit": 1.0,
     "orbit": 25
   },
@@ -29,7 +29,7 @@
         0,
         0
       ],
-      "dist": 0.35,
+      "dist": 0.6,
       "label": "shell open"
     },
     {
@@ -42,7 +42,7 @@
         0,
         0
       ],
-      "dist": 0.35,
+      "dist": 0.6,
       "label": ""
     },
     {
