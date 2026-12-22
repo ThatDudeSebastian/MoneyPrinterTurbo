@@ -67,3 +67,6 @@ htmlcov/
 
 # manim lives in its own venv - not in the project lockfile (see videos/docs/PLAYBOOK.md)
 /.mvenv/
+
+# rendered clips - rebuilt from videos/clips/*.py
+/videos/clips/out/
