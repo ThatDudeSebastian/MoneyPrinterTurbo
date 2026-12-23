@@ -1,4 +1,4 @@
-"""From n samples to a bar with an error bar: mean, standard deviation, bar.
+"""From n samples to a bar with an error bar: mean, RMS, standard deviation, bar.
 
     manim render -qh mittelwert_streuung.py MittelwertStreuung      # 1080p60
     python mittelwert_streuung.py                                   # check the numbers only
@@ -9,8 +9,8 @@ the whole animation consistently. German labels, decimal comma.
 Beats:
   1  n samples appear on a value axis and in a table
   2  mean: formula, then the line at x-bar
-  3  deviations x_i - x-bar as segments, sum of squares, s with n-1
-  4  the segments fold into the +-s band
+  3  deviations x_i - x-bar as segments -> RMS (n in the denominator, the RMSE
+     with x-bar as reference) -> s (n - 1); the +-RMS band widens to +-s
   5  the bar grows to x-bar, the error bar spans +-s, the samples fade
   6  the caveat: this bar shows s, not the standard error s/sqrt(n)
 """
@@ -19,7 +19,7 @@ import statistics
 
 from manim import (DOWN, LEFT, RIGHT, UP, UL, Axes, Create, DashedLine, Dot, FadeIn,
                    FadeOut, GrowFromEdge, Line, MathTex, Rectangle, ReplacementTransform,
-                   Scene, Text, VGroup, Write, config, LaggedStart)
+                   Scene, Text, Transform, VGroup, Write, config, LaggedStart)
 
 DATA = [9.8, 13.1, 11.4, 15.2, 12.0, 8.9, 13.7, 11.9]
 N = len(DATA)
@@ -27,6 +27,7 @@ MEAN = statistics.mean(DATA)
 S = statistics.stdev(DATA)                      # sample standard deviation, n - 1
 SQ = sum((x - MEAN) ** 2 for x in DATA)
 SEM = S / math.sqrt(N)
+RMS = math.sqrt(SQ / N)                         # RMS deviation from the mean (= population std)
 
 BG, ACC, HOT, COLD, MUTED, BAR = "#0B0F14", "#4FC3F7", "#FF6B4A", "#7CE38B", "#8FA3B0", "#2E6F8E"
 config.background_color = BG
@@ -84,30 +85,49 @@ class MittelwertStreuung(Scene):
         self.play(Create(mline), FadeIn(mlab), run_time=1.0)
         self.wait(0.8)
 
-        # ---------- 3  deviations and s
+        # ---------- 3  deviations -> RMS (root of the mean square) -> s (n - 1)
         segs = VGroup(*[Line(ax.c2p(cx + j, MEAN), ax.c2p(cx + j, x), stroke_width=4,
                              color=HOT if x > MEAN else COLD)
                         for j, x in zip(jitter, DATA)])
-        f_dev = left(MathTex(r"x_i - \bar{x}", font_size=34).next_to(f_mean, DOWN, buff=0.45))
+        f_dev = left(MathTex(r"x_i - \bar{x}", font_size=34).next_to(f_mean, DOWN, buff=0.4))
         self.play(LaggedStart(*[Create(s) for s in segs], lag_ratio=0.12), FadeIn(f_dev), run_time=1.6)
-        f_s = MathTex(r"s = \sqrt{\frac{\sum (x_i - \bar{x})^2}{n-1}}",
-                      rf"= \sqrt{{\frac{{{de(SQ, 2)}}}{{{N - 1}}}}} = {de(S, 2)}", font_size=38)
-        left(fit(f_s).move_to(f_dev, aligned_edge=UL))
-        self.play(ReplacementTransform(f_dev, f_s[0]), run_time=1.2)
-        self.play(Write(f_s[1]), run_time=1.2)
-        note = left(fit(Text("n − 1 statt n: aus einer Stichprobe geschätzt (Bessel-Korrektur)",
-                             font_size=20, color=MUTED)).next_to(f_s, DOWN, buff=0.25))
-        self.play(FadeIn(note), run_time=0.6)
-        self.wait(1.2)
 
-        # ---------- 4  deviations fold into the +-s band
-        band = Rectangle(width=ax.c2p(3.4, 0)[0] - ax.c2p(0.6, 0)[0],
-                         height=ax.c2p(0, MEAN + S)[1] - ax.c2p(0, MEAN - S)[1],
-                         stroke_width=0, fill_color=ACC, fill_opacity=0.18).move_to(ax.c2p(2.0, MEAN))
-        blab = MathTex(rf"\bar{{x}} \pm s", font_size=30, color=ACC).next_to(band, RIGHT, buff=0.15).shift(UP * 0.55)
-        # cross-fade: segments morphing into a rectangle read as noise in the draft
-        self.play(FadeOut(segs), FadeIn(band), FadeIn(blab), run_time=1.4)
-        self.wait(0.8)
+        # the two formulas are built identically, so the only visible difference is n vs n - 1
+        f_rms = MathTex(r"\mathrm{RMS} = \sqrt{\tfrac{1}{", r"n", r"}\textstyle\sum (x_i - \bar{x})^2}",
+                        rf"= \sqrt{{{de(SQ, 2)} / {N}}} = {de(RMS, 2)}", font_size=36)
+        left(fit(f_rms).move_to(f_dev, aligned_edge=UL))
+        f_rms[1].set_color(HOT)
+        self.play(ReplacementTransform(f_dev, VGroup(f_rms[0], f_rms[1], f_rms[2])), run_time=1.2)
+        self.play(Write(f_rms[3]), run_time=1.0)
+        cap_rms = left(fit(Text("Root Mean Square: Abweichung → quadrieren → mitteln → Wurzel\n"
+                                "= RMSE mit dem Mittelwert als Referenz",
+                                font_size=19, color=MUTED, line_spacing=0.9)).next_to(f_rms, DOWN, buff=0.18))
+        x0, x1 = ax.c2p(0.6, 0)[0], ax.c2p(3.4, 0)[0]
+
+        def band_for(half, color, opacity):
+            h = ax.c2p(0, MEAN + half)[1] - ax.c2p(0, MEAN - half)[1]
+            return Rectangle(width=x1 - x0, height=h, stroke_width=0,
+                             fill_color=color, fill_opacity=opacity).move_to(ax.c2p(2.0, MEAN))
+
+        band = band_for(RMS, MUTED, 0.22)
+        blab = MathTex(r"\bar{x} \pm \mathrm{RMS}", font_size=28, color=MUTED)
+        blab.next_to(band, RIGHT, buff=0.15).shift(UP * 0.55)
+        # cross-fade: segments morphing into a rectangle read as noise in the first cut
+        self.play(FadeOut(segs), FadeIn(band), FadeIn(blab), FadeIn(cap_rms), run_time=1.4)
+        self.wait(1.0)
+
+        f_s = MathTex(r"s = \sqrt{\tfrac{1}{", r"n-1", r"}\textstyle\sum (x_i - \bar{x})^2}",
+                      rf"= \sqrt{{{de(SQ, 2)} / {N - 1}}} = {de(S, 2)}", font_size=36)
+        left(fit(f_s).next_to(cap_rms, DOWN, buff=0.35))
+        f_s[1].set_color(HOT)
+        self.play(Write(f_s), run_time=1.6)
+        note = left(fit(Text(f"n − 1 statt n (Bessel-Korrektur): aus einer Stichprobe geschätzt, "
+                             f"deshalb s > RMS", font_size=19, color=MUTED)).next_to(f_s, DOWN, buff=0.18))
+        # the band widens from +-RMS to +-s: Bessel's correction, made visible
+        band_s = band_for(S, ACC, 0.18)
+        blab_s = MathTex(r"\bar{x} \pm s", font_size=30, color=ACC).next_to(band_s, RIGHT, buff=0.15).shift(UP * 0.55)
+        self.play(Transform(band, band_s), Transform(blab, blab_s), FadeIn(note), run_time=1.4)
+        self.wait(1.2)
 
         # ---------- 5  the bar
         bw = 1.0
@@ -137,12 +157,22 @@ class MittelwertStreuung(Scene):
             Text("Fehlerbalken immer beschriften.", font_size=22, color=MUTED),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18)
         left(fit(warn).to_edge(DOWN, buff=0.35))
-        self.play(FadeOut(note), FadeIn(warn), run_time=1.0)
+        # the panel is one formula longer since RMS joined: clear the two captions and
+        # close the gap first, or the caveat lands on top of the s formula
+        self.play(FadeOut(note), FadeOut(cap_rms),
+                  f_s.animate.next_to(f_rms, DOWN, buff=0.3).align_to([PANEL_X, 0, 0], LEFT), run_time=0.8)
+        # still too tight for three caveat lines: the table has done its job, so
+        # drop it and move the formulas up under the title
+        formulas = VGroup(f_mean, f_rms, f_s)
+        self.play(FadeOut(rows), formulas.animate.next_to(title, DOWN, buff=0.45)
+                  .align_to([PANEL_X, 0, 0], LEFT), run_time=0.8)
+        self.play(FadeIn(warn), run_time=1.0)
         self.wait(2.5)
 
 
 if __name__ == "__main__":
     assert abs(MEAN * N - sum(DATA)) < 1e-9
     assert abs(S - math.sqrt(SQ / (N - 1))) < 1e-12
+    assert abs(RMS - statistics.pstdev(DATA)) < 1e-12        # RMS about the mean = population std
     print(f"n = {N}, sum = {sum(DATA):.2f}, mean = {MEAN:.3f}, SQ = {SQ:.3f}, "
-          f"s = {S:.3f}, SEM = {SEM:.3f}")
+          f"RMS = {RMS:.3f}, s = {S:.3f}, SEM = {SEM:.3f}")
